@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.gradle/
+*.class
+__pycache__/
+*.pyc
+*.egg-info/
+.env
