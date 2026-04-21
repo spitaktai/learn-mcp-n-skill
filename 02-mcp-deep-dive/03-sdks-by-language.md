@@ -5,26 +5,45 @@
 All official SDKs live under `github.com/modelcontextprotocol/`:
 
 ```
-┌────────────────────────────────────────────────────────────────────┐
-│                      OFFICIAL MCP SDKs                              │
-│                                                                     │
-│  Language     │ Repo              │ Co-maintained with   │ Package  │
-│  ─────────────┼───────────────────┼──────────────────────┼──────────│
-│  TypeScript   │ typescript-sdk    │ Anthropic            │ npm      │
-│  Python       │ python-sdk       │ Anthropic            │ PyPI     │
-│  Kotlin       │ kotlin-sdk       │ JetBrains            │ Maven    │
-│  Java         │ java-sdk         │ Spring AI / VMware   │ Maven    │
-│  C# / .NET    │ csharp-sdk       │ Microsoft            │ NuGet    │
-│  Go           │ go-sdk           │ Google               │ go mod   │
-│  Rust         │ rust-sdk         │ Community            │ crates   │
-│  Swift        │ swift-sdk        │ Loopwork             │ SPM      │
-│  PHP          │ php-sdk          │ PHP Foundation        │ Packagist│
-│  Ruby         │ ruby-sdk         │ Community            │ RubyGems │
-│  ─────────────┴───────────────────┴──────────────────────┴──────────│
-│                                                                     │
-│  Note: Each SDK supports both client AND server implementations     │
-└────────────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────┐
+│                         OFFICIAL MCP SDKs                                 │
+│                                                                           │
+│  Language     │ Repo           │ Co-maintained with  │ Package  │ Tier   │
+│  ─────────────┼────────────────┼─────────────────────┼──────────┼────────│
+│  TypeScript   │ typescript-sdk │ Anthropic           │ npm      │ Tier 1 │
+│  Python       │ python-sdk     │ Anthropic           │ PyPI     │ Tier 1 │
+│  C# / .NET    │ csharp-sdk     │ Microsoft           │ NuGet    │ Tier 1 │
+│  Go           │ go-sdk         │ Google              │ go mod   │ Tier 1 │
+│  Java         │ java-sdk       │ Spring AI / VMware  │ Maven    │ Tier 2 │
+│  Rust         │ rust-sdk       │ Community           │ crates   │ Tier 2 │
+│  Swift        │ swift-sdk      │ Loopwork            │ SPM      │ Tier 3 │
+│  Ruby         │ ruby-sdk       │ Community           │ RubyGems │ Tier 3 │
+│  PHP          │ php-sdk        │ PHP Foundation      │ Packagist│ Tier 3 │
+│  Kotlin       │ kotlin-sdk     │ JetBrains           │ Maven    │ TBD    │
+│  ─────────────┴────────────────┴─────────────────────┴──────────┴────────│
+│                                                                           │
+│  Note: Each SDK supports both client AND server implementations           │
+└──────────────────────────────────────────────────────────────────────────┘
 ```
+
+### SDK Tier Definitions
+
+> Tiers were introduced via [SEP-1730](https://modelcontextprotocol.io/seps/1730-sdks-tiering-system)
+> (published Feb 23, 2026). Conformance tests available since Jan 23, 2026.
+>
+> | | Tier 1 (Fully Supported) | Tier 2 (Commitment to Full) | Tier 3 (Experimental) |
+> |---|---|---|---|
+> | **Conformance** | 100% pass rate | 80% pass rate | No minimum |
+> | **New features** | Before spec release | Within 6 months | No commitment |
+> | **Critical bugs** | Within 7 days | Within 2 weeks | No commitment |
+> | **Docs** | Comprehensive + examples | Basic coverage | No minimum |
+>
+> **Choose wisely:** Tier 1 SDKs (TypeScript, Python, C#, Go) have the most
+> examples, fastest updates, and guaranteed support. Tier 3 SDKs are
+> experimental with no timeline commitments.
+>
+> *Ref: [SDK Tiers](https://modelcontextprotocol.io/community/sdk-tiers),
+> [SEP-1730](https://modelcontextprotocol.io/seps/1730-sdks-tiering-system)*
 
 ---
 
@@ -136,16 +155,21 @@ fun main() {
 ### Key Features
 - **Kotlin Multiplatform:** targets JVM, Native, JS, and Wasm
 - Coroutines-based async
-- Supports stdio, SSE, and WebSocket transports
+- Supports stdio and Streamable HTTP (official MCP transports), plus SSE (legacy) and WebSocket (non-standard custom transport)
 - Part of the "Kotlin AI Stack" alongside JetBrains' Koog framework
 - Interoperable with Java (runs on JVM)
+- **SDK Tier: TBD** — the only official SDK not yet assigned a tier (pre-1.0)
+
+> **Note:** WebSocket is **not** an official MCP transport — the spec defines only stdio
+> and Streamable HTTP. The Kotlin SDK includes WebSocket as a custom convenience transport.
+> *Ref: [MCP Transports Spec](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)*
 
 ### Gradle Dependency
 
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("io.modelcontextprotocol:kotlin-sdk:0.4.0")
+    implementation("io.modelcontextprotocol:kotlin-sdk:0.11.1")
 }
 ```
 
@@ -180,7 +204,7 @@ public class McpServerApplication {
 ```
 
 ### Key Features
-- Deep integration with **Spring Boot 4** and **Spring AI 2.0**
+- Deep integration with **Spring Boot** and **Spring AI**
 - Spring Boot starters for both client and server
 - Dependency injection, configuration management
 - Auto-configuration via `spring-ai-mcp-server-spring-boot-starter`
@@ -272,8 +296,8 @@ func main() {
 }
 ```
 
-### Community Alternative
-- **mark3labs/mcp-go** — Popular community SDK before the official one
+### Community Alternative (historical)
+- **mark3labs/mcp-go** — Popular community SDK before the official Go SDK (now Tier 1)
 
 ---
 
@@ -282,8 +306,8 @@ func main() {
 **Repo:** `github.com/modelcontextprotocol/rust-sdk`
 **Crate:** `mcp-sdk` (crates.io)
 
-### Community Alternative
-- **rust-mcp-sdk** — Full 2025-11-25 spec support with procedural macros
+### Community Alternative (historical)
+- **rust-mcp-sdk** — Predates the official Rust SDK (now Tier 2). Full 2025-11-25 spec support with procedural macros
 
 ---
 
@@ -308,9 +332,9 @@ func main() {
 **Repo:** `github.com/modelcontextprotocol/ruby-sdk`
 **Gem:** `mcp-ruby` (RubyGems)
 
-### Community Alternatives
+### Community Alternatives (predate the official Tier 3 Ruby SDK)
 - `rubyllm-mcp` — RubyLLM integration
-- `maquina-app/rails-mcp-server` — Rails integration
+- `maquina-app/rails-mcp-server` — Rails-specific integration
 
 ---
 
@@ -320,17 +344,24 @@ func main() {
 ┌─────────────────────────────────────────────────────────────────────┐
 │  "Which SDK should I use?"                                           │
 │                                                                      │
-│  Want the most mature, most examples?       → TypeScript or Python   │
-│  Building a Spring Boot app?                → Java SDK               │
-│  Kotlin Multiplatform or Android?           → Kotlin SDK             │
-│  .NET ecosystem / Azure deployment?         → C# SDK                 │
-│  Cloud-native Go microservice?              → Go SDK                 │
-│  Systems programming / high performance?    → Rust SDK               │
-│  Apple platforms (macOS/iOS)?               → Swift SDK              │
-│  Laravel / Symfony / WordPress?             → PHP SDK                │
-│  Rails application?                         → Ruby SDK               │
+│  TIER 1 (best supported, most examples, fastest bug fixes):          │
+│  • TypeScript or Python  → Best for learning, most mature            │
+│  • C# SDK                → .NET ecosystem / Azure deployment         │
+│  • Go SDK                → Cloud-native microservices                │
 │                                                                      │
-│  For learning: Start with TypeScript or Python (most docs/examples)  │
+│  TIER 2 (solid, working toward full support):                        │
+│  • Java SDK              → Spring Boot apps                          │
+│  • Rust SDK              → Systems programming / high performance    │
+│                                                                      │
+│  TIER 3 (experimental, no timeline commitments):                     │
+│  • Swift SDK             → Apple platforms (macOS/iOS)               │
+│  • PHP SDK               → Laravel / Symfony / WordPress             │
+│  • Ruby SDK              → Rails applications                        │
+│                                                                      │
+│  TBD (not yet tiered):                                               │
+│  • Kotlin SDK            → Kotlin Multiplatform / Android (pre-1.0)  │
+│                                                                      │
+│  For learning: Start with TypeScript or Python (Tier 1, most docs)   │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 

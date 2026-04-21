@@ -66,8 +66,11 @@
   ├──────────────────┤            ├──────────────────────┤
   │                  │            │                      │
   │  Side effects:   │            │  Side effects:       │
-  │  NONE            │            │  YES (API calls,     │
-  │  (pure text)     │            │   file writes, etc.) │
+  │  Indirect (shell │            │  YES (API calls,     │
+  │  injection on    │            │   file writes, etc.) │
+  │  load; tool      │            │                      │
+  │  grants via      │            │                      │
+  │  allowed-tools)  │            │                      │
   │                  │            │                      │
   ├──────────────────┤            ├──────────────────────┤
   │                  │            │                      │
@@ -163,7 +166,7 @@ Agent has:
 | **Programming required** | No (just markdown) | Yes (implement server in code) |
 | **Context mechanism** | Injected into LLM prompt | Tool definitions + function calling |
 | **Activation** | On-demand (slash command or auto) | Always available once connected |
-| **Side effects** | None | Yes |
+| **Side effects** | Indirect (via shell injection and `allowed-tools`) | Yes (direct: API calls, file writes) |
 | **Authentication** | N/A | OAuth 2.1, API keys, tokens |
 | **Transport** | N/A (loaded from filesystem) | stdio, Streamable HTTP |
 | **Adopters** | 30+ products | 30+ clients |

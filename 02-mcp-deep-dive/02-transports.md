@@ -10,7 +10,7 @@
 │  │    stdio      │   │  Streamable  │   │  SSE (legacy)    │    │
 │  │              │   │  HTTP        │   │                  │    │
 │  │  Local only  │   │  Local or    │   │  DEPRECATED      │    │
-│  │  Same machine│   │  Remote      │   │  since 2025-06   │    │
+│  │  Same machine│   │  Remote      │   │  since 2025-03   │    │
 │  │              │   │              │   │                  │    │
 │  │  No auth     │   │  OAuth 2.1   │   │  Replaced by     │    │
 │  │  needed      │   │  support     │   │  Streamable HTTP │    │

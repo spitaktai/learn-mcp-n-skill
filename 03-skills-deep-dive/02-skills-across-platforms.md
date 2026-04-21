@@ -105,7 +105,8 @@ The Agent Skills standard (https://agentskills.io) ensures that skills work acro
   • Full AI persona                    • Modular instruction set
   • Has its own system prompt          • Injected into existing agent
   • Has its own knowledge base         • Uses project context
-  • Has Actions (API calls)            • Pure instructions (no side effects)
+  • Has Actions (API calls)            • Primarily instructions (indirect side
+                                         effects via shell injection, allowed-tools)
   • One GPT at a time                  • Many skills simultaneously
   • Created in ChatGPT UI             • Created as markdown files
   • Platform-locked (OpenAI only)      • Cross-platform (30+ products)

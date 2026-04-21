@@ -143,17 +143,23 @@ All MCP communication uses JSON-RPC 2.0:
 | Primitive | Direction | Purpose |
 |-----------|-----------|---------|
 | **Sampling** | Server -> Client | Server asks the host's LLM to generate a completion |
-| **Roots** | Client -> Server | Tells the server which directories it may access |
+| **Roots** | Server -> Client | Server requests which directories it may access (client responds with root URIs) |
 | **Elicitation** | Server -> Client | Server requests user input mid-task (forms, URLs) |
 
 ## Spec Version Timeline
 
 | Version | Date | Key Changes |
 |---------|------|-------------|
-| `2024-11-05` | Nov 2024 | Initial release. stdio + SSE. Tools, Resources, Prompts. |
-| `2025-03-26` | Mar 2025 | Streamable HTTP transport. OAuth 2.1. OpenAI adopts MCP. |
-| `2025-06-18` | Jun 2025 | SSE deprecated. Elicitation. Structured tool outputs. |
+| `2024-11-05` | Nov 2024 | Initial release. stdio + HTTP+SSE. Tools, Resources, Prompts. |
+| `2025-03-26` | Mar 2025 | Streamable HTTP replaces SSE (deprecated). OAuth 2.1. JSON-RPC batching added. Tool annotations. OpenAI adopts MCP. |
+| `2025-06-18` | Jun 2025 | JSON-RPC batching removed. Elicitation. Structured tool outputs. Resource Indicators (RFC 8707). |
 | `2025-11-25` | Nov 2025 | Tasks primitive. Statelessness. Server identity. Registry spec. |
+
+> **Note:** HTTP+SSE was deprecated in `2025-03-26` when Streamable HTTP replaced it,
+> not in `2025-06-18` as sometimes reported. JSON-RPC batching was added in `2025-03-26`
+> and then removed in `2025-06-18` — the only feature reversed in the spec's history.
+> *Ref: [MCP 2025-03-26 Changelog](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-03-26/changelog.mdx),
+> [MCP 2025-06-18 Changelog](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2025-06-18/changelog.mdx)*
 
 ## Key Stats (as of early 2026)
 

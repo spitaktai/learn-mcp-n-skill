@@ -19,7 +19,8 @@ The description is the most important field — it determines whether the agent 
 **Rules:**
 - Front-load the key use case in the first sentence
 - Include specific keywords that match user requests
-- Combined `description` + `when_to_use` is truncated at 1,536 chars
+- `description` alone: max 1,024 chars per Agent Skills spec ([agentskills.io/specification](https://agentskills.io/specification))
+- In Claude Code: combined `description` + `when_to_use` is truncated at 1,536 chars
 - Write for matching, not for humans — the agent reads this
 
 ## 2. Structuring the Body

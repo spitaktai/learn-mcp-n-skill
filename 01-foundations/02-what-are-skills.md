@@ -157,7 +157,8 @@ Skills with `disable-model-invocation: true` can only be invoked directly by the
 ---
 # Identity
 name: deploy-staging           # Slash command name
-description: >                 # What it does (max 1,536 chars)
+description: >                 # What it does (max 1,024 per Agent Skills spec;
+                               #   combined with when_to_use capped at 1,536 in Claude Code)
   Deploy the current branch to the staging environment
   with validation checks
 when_to_use: >                 # Additional trigger phrases
@@ -199,9 +200,9 @@ paths:                         # Only activate for these paths
 | Feature | Skills (SKILL.md) | CLAUDE.md / .cursorrules | MCP Servers |
 |---------|--------------------|--------------------------|-------------|
 | Nature | On-demand instructions | Always-loaded instructions | Tool/data access |
-| Context cost at rest | ~100 tokens | Full content always loaded | ~50k+ tokens possible |
+| Context cost at rest | ~100 tokens per skill | Full content always loaded | ~2k-20k tokens per server (can reach 50k+ with many servers) |
 | Invocation | Slash command or auto | Always active | LLM tool calling |
-| Side effects | None (pure instructions) | None | Yes (API calls, writes) |
+| Side effects | Indirect (shell injection on load; `allowed-tools` grants pre-approved tool access) | None | Yes (API calls, writes) |
 | Portability | 30+ products | Platform-specific | 30+ clients |
 | Standard | Agent Skills (agentskills.io) | Varies | MCP (modelcontextprotocol.io) |
 

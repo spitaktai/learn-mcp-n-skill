@@ -68,7 +68,7 @@ my-skill/
 | Field | Type | Description |
 |-------|------|-------------|
 | `name` | string | Slash command name. Lowercase, hyphens, max 64 chars. |
-| `description` | string | What the skill does. Truncated at 1,536 chars. Critical for auto-invocation matching. |
+| `description` | string | What the skill does. Max 1,024 chars per Agent Skills spec. In Claude Code, combined `description` + `when_to_use` is capped at 1,536 chars. Critical for auto-invocation matching. |
 | `when_to_use` | string | Additional trigger phrases. Appended to description for matching. |
 | `argument-hint` | string | Autocomplete hint shown after slash command. e.g., `[issue-number]` |
 
@@ -83,7 +83,7 @@ my-skill/
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `allowed-tools` | list | Tools the agent can use without permission when skill is active. |
+| `allowed-tools` | list | **Grants** permission for listed tools without per-use approval. Does **not** restrict other tools — all tools remain callable. To block tools, use permission deny rules instead. ([Ref](https://code.claude.com/docs/en/skills)) |
 | `model` | string | Override the model (e.g., `opus`, `sonnet`, `haiku`). |
 | `effort` | string | Override effort level: `low`, `medium`, `high`, `xhigh`, `max`. |
 | `context` | string | Set to `fork` to run in a subagent (isolated context). |
@@ -186,9 +186,31 @@ Follow the API design guidelines in this skill's directory:
   │  File references resolve.        │
   │                                 │
   │  Skill stays in context for      │
-  │  the rest of the session.        │
+  │  the rest of the session         │
+  │  (subject to compaction).        │
+  └────────────────┬────────────────┘
+                   │
+       When context fills up (auto-compaction)
+                   │
+                   ▼
+  ┌─────────────────────────────────┐
+  │  After compaction:               │
+  │  • First 5,000 tokens of each   │
+  │    skill are retained            │
+  │  • All skills share a combined   │
+  │    25,000-token budget           │
+  │  • Budget fills from most        │
+  │    recently invoked skill first  │
+  │  • Older skills may be dropped   │
+  │    entirely if many were invoked │
   └─────────────────────────────────┘
 ```
+
+> **Compaction detail:** When the conversation is summarized to free context,
+> Claude Code re-attaches the most recent invocation of each skill after the
+> summary, keeping the first 5,000 tokens of each. If a skill seems to stop
+> influencing behavior, re-invoke it after compaction to restore full content.
+> *Ref: [Claude Code Skills Docs](https://code.claude.com/docs/en/skills)*
 
 ## What's Next?
 

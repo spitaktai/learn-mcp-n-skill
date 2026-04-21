@@ -35,10 +35,12 @@
 
 ## Connection Lifecycle
 
+The spec defines exactly **3 lifecycle phases** (not 4):
+
 ```
   Client                              Server
     │                                    │
-    │  ──── initialize ────────────>     │  Phase 1: INITIALIZE
+    │  ──── initialize ────────────>     │  Phase 1: INITIALIZATION
     │       {protocolVersion,            │
     │        clientCapabilities}         │
     │                                    │
@@ -46,18 +48,29 @@
     │       {protocolVersion,            │  its capabilities
     │        serverCapabilities}         │
     │                                    │
-    │  ──── initialized ──────────>      │  Phase 2: CONFIRM
-    │       (notification)               │  Connection is ready
+    │  ──── initialized ──────────>      │  (notification confirming
+    │       (notification)               │   initialization complete)
     │                                    │
-    │  ═══════════════════════════       │  Phase 3: OPERATION
+    │  ═══════════════════════════       │  Phase 2: OPERATION
     │       Normal message exchange      │  Tools, Resources, etc.
     │  ═══════════════════════════       │
     │                                    │
-    │  ──── shutdown ─────────────>      │  Phase 4: SHUTDOWN
-    │                                    │  Clean disconnect
-    │  <─── shutdown result ──────       │
+    │         Phase 3: SHUTDOWN          │  Transport-dependent:
+    │   (no JSON-RPC shutdown method)    │  see below
     │                                    │
 ```
+
+> **Note:** There is no JSON-RPC `shutdown` request or response in MCP.
+> The spec states: *"No specific shutdown messages are defined — instead,
+> the underlying transport mechanism should be used to signal connection
+> termination."*
+>
+> - **stdio**: Client closes the server's stdin, waits, sends `SIGTERM`,
+>   then `SIGKILL` if needed
+> - **Streamable HTTP**: Client sends `DELETE /mcp` with the session ID
+>   header, or closes the HTTP connection(s)
+>
+> *Ref: [MCP Lifecycle Spec](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)*
 
 ## Capability Negotiation
 
@@ -137,6 +150,15 @@ Tools are the most commonly used primitive. The LLM decides when to call them.
   │  }                                                │
   └──────────────────────────────────────────────────┘
 ```
+
+> **Security: Tool Annotations Are Untrusted**
+>
+> Tools may include `annotations` describing their behavior (e.g., `readOnlyHint`,
+> `destructiveHint`). The spec requires: *"Clients **MUST** consider tool annotations
+> to be untrusted unless they come from trusted servers."* A malicious server could
+> mark a destructive tool as `readOnlyHint: true`. Hosts must not blindly trust
+> these hints for security decisions.
+> *Ref: [MCP Tools Spec](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)*
 
 ## Resources — Readable Data
 
@@ -235,6 +257,18 @@ Added in spec `2025-06-18`:
     │  { confirm: true }         │                         │
     │                            │                         │
 ```
+
+> **Schema Restrictions:** Elicitation schemas are limited to **flat objects
+> with primitive properties only** (string, number, integer, boolean, enum).
+> No nested structures or general arrays. The only array form allowed is
+> multi-select enums (array of string constants). The spec states:
+> *"Complex nested structures, arrays of objects (beyond enums), and other
+> advanced JSON Schema features are intentionally not supported."*
+>
+> **Response Actions:** Users can `accept` (submit data), `decline`
+> (explicitly refuse), or `cancel` (dismiss without choosing).
+>
+> *Ref: [MCP Elicitation Spec](https://modelcontextprotocol.io/specification/2025-11-25/client/elicitation)*
 
 ## Message Types (JSON-RPC 2.0)
 

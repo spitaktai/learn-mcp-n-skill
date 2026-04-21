@@ -68,33 +68,43 @@
 │  OFFICIAL (github.com/modelcontextprotocol/*)                            │
 │  ──────────────────────────────────────────                              │
 │                                                                          │
-│  ┌────────────┬───────────────────────┬──────────────────────────┐      │
-│  │ Language   │ Repository            │ Maintained with          │      │
-│  ├────────────┼───────────────────────┼──────────────────────────┤      │
-│  │ TypeScript │ typescript-sdk        │ Anthropic                │      │
-│  │ Python     │ python-sdk            │ Anthropic                │      │
-│  │ Kotlin     │ kotlin-sdk            │ JetBrains                │      │
-│  │ Java       │ java-sdk              │ Spring AI (VMware)       │      │
-│  │ C# / .NET  │ csharp-sdk            │ Microsoft                │      │
-│  │ Go         │ go-sdk                │ Google                   │      │
-│  │ Rust       │ rust-sdk              │ Community                │      │
-│  │ Swift      │ swift-sdk             │ Loopwork                 │      │
-│  │ PHP        │ php-sdk               │ PHP Foundation + Symfony │      │
-│  │ Ruby       │ ruby-sdk              │ Community                │      │
-│  └────────────┴───────────────────────┴──────────────────────────┘      │
+│  ┌────────────┬───────────────────────┬──────────────────────┬────────┐  │
+│  │ Language   │ Repository            │ Maintained with      │ Tier   │  │
+│  ├────────────┼───────────────────────┼──────────────────────┼────────┤  │
+│  │ TypeScript │ typescript-sdk        │ Anthropic            │ Tier 1 │  │
+│  │ Python     │ python-sdk            │ Anthropic            │ Tier 1 │  │
+│  │ C# / .NET  │ csharp-sdk            │ Microsoft            │ Tier 1 │  │
+│  │ Go         │ go-sdk                │ Google               │ Tier 1 │  │
+│  │ Java       │ java-sdk              │ Spring AI (VMware)   │ Tier 2 │  │
+│  │ Rust       │ rust-sdk              │ Community            │ Tier 2 │  │
+│  │ Swift      │ swift-sdk             │ Loopwork             │ Tier 3 │  │
+│  │ Ruby       │ ruby-sdk              │ Community            │ Tier 3 │  │
+│  │ PHP        │ php-sdk               │ PHP Foundation       │ Tier 3 │  │
+│  │ Kotlin     │ kotlin-sdk            │ JetBrains            │ TBD    │  │
+│  └────────────┴───────────────────────┴──────────────────────┴────────┘  │
 │                                                                          │
-│  NOTABLE COMMUNITY SDKs                                                  │
-│  ──────────────────────                                                  │
+│  Tiers per SEP-1730 (Feb 2026). Tier 1 = 100% conformance, fastest      │
+│  support. Tier 3 = experimental. See modelcontextprotocol.io/community/  │
+│  sdk-tiers for details.                                                  │
+│                                                                          │
+│  NOTABLE COMMUNITY SDKs (historical — official SDKs now exist)           │
+│  ─────────────────────────────────────────────────────────────           │
 │                                                                          │
 │  ┌────────────┬──────────────────────────┬───────────────────────┐      │
 │  │ Language   │ Project                  │ Notes                 │      │
 │  ├────────────┼──────────────────────────┼───────────────────────┤      │
-│  │ Go         │ mark3labs/mcp-go         │ Popular pre-official  │      │
-│  │ Rust       │ rust-mcp-sdk (crate)     │ Full 2025-11-25 spec │      │
+│  │ Go         │ mark3labs/mcp-go         │ Predates official     │      │
+│  │            │                          │ Go SDK (now Tier 1)   │      │
+│  │ Rust       │ rust-mcp-sdk (crate)     │ Predates official     │      │
+│  │            │                          │ Rust SDK (now Tier 2) │      │
 │  │ Ruby       │ rubyllm-mcp             │ RubyLLM integration   │      │
-│  │ Ruby       │ maquina-app/rails-mcp   │ Rails integration     │      │
-│  │ Kotlin     │ JetBrains/mcp-kotlin-sdk│ JetBrains fork        │      │
+│  │            │                          │ (official now Tier 3) │      │
+│  │ Ruby       │ maquina-app/rails-mcp   │ Rails-specific        │      │
 │  └────────────┴──────────────────────────┴───────────────────────┘      │
+│                                                                          │
+│  Note: All languages above now have official SDKs under                  │
+│  github.com/modelcontextprotocol/. Community SDKs may still              │
+│  offer framework-specific features (e.g., Rails integration).            │
 │                                                                          │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
@@ -106,10 +116,12 @@
   Nov                     Mar    Jun    Sep    Dec     Jan    Apr
    │                       │      │      │      │      │      │
    ▼                       ▼      ▼      ▼      ▼      ▼      ▼
-   Claude Desktop          ChatGPT                     MCP Apps
-   Claude Code             adopts  SSE    Full   Linux  (Interactive
-   (first MCP client)      MCP    depre-  ChatGPT Found- UI in chat)
-                                  cated   desktop ation
+   Claude Desktop          ChatGPT SSE           Linux  MCP Apps
+   Claude Code             adopts  depre-  Full   Found- (Interactive
+   (first MCP client)      MCP    cated + ChatGPT ation  UI in chat)
+                                  Stream- desktop
+                                  able
+                                  HTTP
    │                       │              │      │
    ├── Cursor              ├── Gemini     ├── VS Code (Copilot MCP)
    ├── Windsurf            ├── Copilot    ├── JetBrains
